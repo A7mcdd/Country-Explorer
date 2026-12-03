@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Country Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shows any JavaScript or file loading error on the page, so problems are easy to see -->
+  <script>
+    window.addEventListener("error", function (event) {
+      var box = document.getElementById("message");
+      if (!box) { return; }
+      var text = event.target && event.target.src
+        ? "Could not load file: " + event.target.src
+        : "JavaScript error: " + event.message;
+      box.textContent = text;
+      box.className = "message error";
+    }, true);
+  </script>
+  <header class="hero">
+    <h1>Country Explorer</h1>
+    <p>Look up a country or a city and check the weather there before you travel.</p>
+
+    <form id="search-form">
+      <input type="text" id="country-input" aria-label="Country or city" placeholder="Type a country or city, e.g. Jordan or Hebron" autocomplete="off" required>
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="chips" id="popular-chips">
+      <span class="chips-title">Try:</span>
+      <button type="button" class="chip" data-country="Jordan">Jordan</button>
+      <button type="button" class="chip" data-country="France">France</button>
+      <button type="button" class="chip" data-country="Japan">Japan</button>
+      <button type="button" class="chip" data-country="Brazil">Brazil</button>
+      <button type="button" class="chip" data-country="Egypt">Egypt</button>
+    </div>
+
+    <div class="chips hidden" id="recent-box">
+      <span class="chips-title">Recent:</span>
+      <span id="recent-list"></span>
+      <button type="button" class="link-button" id="clear-recent">Clear</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message hidden" role="status"></div>
+    <div id="matches" class="hidden"></div>
+    <div id="result" class="hidden"></div>
+  </main>
+
+  <footer>
+    <p>Data from <a href="https://restcountries.conventus.de" target="_blank" rel="noopener">REST Countries</a>
+       and <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
+  </footer>
+
+  <!-- Scripts are loaded in dependency order -->
+  <script src="js/models/Country.js"></script>
+  <script src="js/api/CountryApi.js"></script>
+  <script src="js/api/WeatherApi.js"></script>
+  <script src="js/api/GeocodingApi.js"></script>
+  <script src="js/storage/HistoryStore.js"></script>
+  <script src="js/ui/UiRenderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
