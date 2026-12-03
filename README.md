@@ -1,61 +1,54 @@
 # Country Explorer
 
+Country Explorer is a web app for looking up countries and cities and checking current weather and a five-day forecast.
+
 ## Student
 
 | Name | Student ID |
-|------|------------|
+|---|---|
 | Ahmad Nimer | 1240443 |
 
-## Description
-Country Explorer is a small web app. The user types a country or a city name and the app shows:
+## App Preview
 
-- The flag, official name, region, capital, population, area, languages, currencies, time zones and more
-- A link to the country on Google Maps
-- The current weather in the capital city and a 5 day forecast (with a °C / °F switch)
-- Quick buttons for popular countries and a list of recent searches
+![Country Explorer application](assignment1/screenshots/country-explorer.png)
 
-The scenario is a traveler who wants to learn the basics about a country and check the weather there before a trip.
+## Features
+
+- Search for a country or city by name.
+- View country details such as its flag, capital, region, population, languages, and currencies.
+- Check current weather and a five-day forecast.
+- Switch between Celsius and Fahrenheit.
+- Reopen recent searches.
+
+## How It Works
+
+1. When you search for a country, the app retrieves its details from REST Countries. It uses the capital's coordinates for the weather request when they are available.
+2. If there is no country match, the app searches for the city using Open-Meteo Geocoding. It uses the city result's country code to load country details and its coordinates to request local weather.
+3. Open-Meteo Forecast returns the current conditions and five-day forecast for the selected coordinates.
 
 ## APIs Used
-The app uses a public REST Countries v3.1 instance and two Open-Meteo endpoints. No API key is required.
 
-| API | Endpoint | Method | Used for |
-|-----|----------|--------|----------|
-| [REST Countries](https://restcountries.conventus.de) | `https://restcountries.conventus.de/v3.1/name/{name}` | GET | Country information |
-| [Open-Meteo](https://open-meteo.com) | `https://api.open-meteo.com/v1/forecast?latitude=..&longitude=..&current=..` | GET | Current weather and forecast |
-| [Open-Meteo Geocoding](https://open-meteo.com/en/docs/geocoding-api) | `https://geocoding-api.open-meteo.com/v1/search?name=..` | GET | Finding a city by name |
-
-Country searches use the capital coordinates when available. City searches use Open-Meteo Geocoding coordinates and load country details by country code. Both flows then request weather for the selected location.
-
-## Project Structure
-```
-assignment1/
-├── index.html
-├── style.css
-├── README.md
-└── js/
-    ├── api/
-    │   ├── CountryApi.js    # calls REST Countries
-    │   ├── GeocodingApi.js  # finds cities (Open-Meteo geocoding)
-    │   └── WeatherApi.js    # calls Open-Meteo
-    ├── models/
-    │   └── Country.js       # country data model
-    ├── storage/
-    │   └── HistoryStore.js  # saves recent searches (localStorage)
-    ├── ui/
-    │   └── UiRenderer.js    # updates the page
-    └── app.js               # App class, connects everything
-```
+| API | Method | Endpoint | Purpose |
+|---|---|---|---|
+| REST Countries | `GET` | `https://restcountries.conventus.de/v3.1/name/{name}` | Find countries by name |
+| REST Countries | `GET` | `https://restcountries.conventus.de/v3.1/alpha/{code}` | Retrieve country details by code |
+| Open-Meteo Geocoding | `GET` | `https://geocoding-api.open-meteo.com/v1/search` | Find a city's coordinates and country code |
+| Open-Meteo Forecast | `GET` | `https://api.open-meteo.com/v1/forecast` | Retrieve current weather and a five-day forecast |
 
 ## How to Run
-No libraries or build tools are needed. Only an internet connection and a browser.
 
-1. Clone the repository.
-2. Open the `assignment1` folder.
-3. Open `index.html` in a browser (double-click it).
-4. Type a country name and press **Search**.
+1. Clone the repository or download and extract its ZIP file.
+2. Open `assignment1/index.html` in a browser with an internet connection.
+3. Search for `Japan` to test country search or `Tokyo` to test city search.
 
-Optional: run a local server instead, for example `python -m http.server 8000` inside `assignment1`, then open `http://localhost:8000`.
+The app uses HTML, CSS, and JavaScript with the Fetch API. No API key or build step is required.
 
-## Technologies
-HTML, CSS, JavaScript (Fetch API, ES6 classes)
+## API Testing
+
+| Postman request | Screenshot | Sample JSON response |
+|---|---|---|
+| Country details for Japan | [Screenshot](assignment1/screenshots/images/1-country-japan.png) | [JSON](assignment1/postman/1-country-japan.json) |
+| Weather for Tokyo | [Screenshot](assignment1/screenshots/images/2-tokyo-weather.png) | [JSON](assignment1/postman/2-tokyo-weather.json) |
+| City lookup for Tokyo | [Screenshot](assignment1/screenshots/images/3-tokyo-geocoding.png) | [JSON](assignment1/postman/3-tokyo-geocoding.json) |
+
+The JSON files are saved Postman responses for reference. The app fetches fresh data from the APIs when a search is made.
