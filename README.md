@@ -2,11 +2,6 @@
 
 Country Explorer is a web app for looking up countries and cities and checking current weather and a five-day forecast.
 
-## Student
-
-| Name | Student ID |
-|---|---|
-| Ahmad Nimer | 1240443 |
 
 ## App Preview
 
